@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4338ca"><meta name="description" content="Flexible CRUD V2 - offline custom database">
+<title>Flexible CRUD V2</title><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="brand-wrap"><div class="logo">▦</div><div><b>Flexible CRUD</b><small>Version 2 · Personal workspace</small></div></div>
+ <div class="top-actions"><button class="ghost" id="backupBtn">Backup</button><button class="ghost" id="restoreBtn">Restore</button><input hidden type="file" id="restoreFile" accept=".json,application/json"><button class="ghost" id="lockBtn">Lock</button></div>
+</header>
+<div id="lockScreen" class="lock-screen" hidden><div class="lock-card"><div class="logo big">▦</div><h2 id="lockTitle">Unlock workspace</h2><p id="lockText">Enter your password to continue.</p><input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password"><button id="unlockBtn">Continue</button><p class="muted" id="lockHint"></p></div></div>
+<main class="app">
+ <aside class="sidebar">
+  <div class="side-title"><span>WORKSPACE</span><button id="createTable" class="icon-button" title="New table">＋</button></div>
+  <button class="nav-item active" id="dashboardNav"><span>◫</span> Dashboard</button>
+  <div class="side-title tables-label"><span>YOUR TABLES</span></div><div id="tableNav" class="table-nav"></div>
+  <div class="side-bottom"><span class="dot"></span><span>Saved locally on this device</span></div>
+ </aside>
+ <section class="content">
+  <section id="dashboard" class="dashboard">
+   <div class="page-heading"><div><div class="kicker">OVERVIEW</div><h1>Dashboard</h1><p>Your tables and records at a glance.</p></div><button id="dashNewTable">＋ New table</button></div>
+   <div id="stats" class="stats"></div><div class="section-heading"><h2>Your tables</h2><span class="muted">Select a table to manage its records</span></div><div id="tableCards" class="table-cards"></div>
+  </section>
+  <section id="tablePage" hidden>
+   <div class="page-heading table-page-heading"><div><div class="kicker">DATABASE TABLE</div><h1 id="currentTableName"></h1><p id="tableDescription"></p></div><div class="page-actions"><button class="ghost" id="tableRename">Rename</button><button class="danger-ghost" id="tableDelete">Delete</button></div></div>
+   <div class="table-tools">
+    <button id="newRecord">＋ Add row</button><button class="ghost" id="addField">＋ Add column</button><button class="ghost" id="manageFields">Manage columns</button>
+    <div class="tool-spacer"></div><input id="globalSearch" class="search" placeholder="Search all columns…" aria-label="Search table"><button class="ghost" id="clearFilters">Clear filters</button>
+   </div>
+   <div class="grid-wrap"><table id="recordsGrid"></table></div>
+   <div class="grid-footer"><span id="visibleCount"></span><span>Click a cell to edit · Drag headers to reorder</span></div>
+  </section>
+ </section>
+</main>
+<dialog id="modal"><form id="modalForm" method="dialog"><div class="modal-top"><h2 id="modalTitle"></h2><button type="button" class="x" id="modalX">×</button></div><div id="modalBody"></div><div class="modal-bottom"><button type="button" class="ghost" id="modalCancel">Cancel</button><button id="modalSave">Save changes</button></div></form></dialog>
+<div id="toast"></div>
+<script src="./app.js"></script>
+</body></html>
